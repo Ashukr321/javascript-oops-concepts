@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="title">How this is decided</title>
+  <desc id="desc">Decision flow for the value of this: called with new gives the new object; call, apply or bind gives the chosen object; a method call gives the object before the dot; an arrow function uses the enclosing scope's this; otherwise this is undefined in strict mode or globalThis in sloppy mode.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="538" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+  <text x="24" y="38" font-size="20" font-weight="700" fill="#0f172a">What is this?</text>
+  <text x="24" y="60" font-size="13" fill="#475569">Check the rules top to bottom. The first match wins.</text>
+
+  <!-- Start -->
+  <rect x="120" y="78" width="200" height="34" rx="17" fill="#0f172a"/>
+  <text x="220" y="100" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">A function is called</text>
+
+  <!-- Vertical "no" connectors -->
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="220" y1="112" x2="220" y2="132"/>
+    <line x1="220" y1="188" x2="220" y2="212"/>
+    <line x1="220" y1="268" x2="220" y2="292"/>
+    <line x1="220" y1="348" x2="220" y2="372"/>
+    <line x1="220" y1="428" x2="220" y2="452"/>
+  </g>
+  <g font-size="11" font-weight="600" fill="#64748b">
+    <text x="228" y="204">no</text>
+    <text x="228" y="284">no</text>
+    <text x="228" y="364">no</text>
+    <text x="228" y="444">no</text>
+  </g>
+
+  <!-- Yes connectors -->
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <line x1="381" y1="160" x2="448" y2="160"/>
+    <line x1="381" y1="240" x2="448" y2="240"/>
+    <line x1="381" y1="320" x2="448" y2="320"/>
+    <line x1="381" y1="400" x2="448" y2="400"/>
+  </g>
+  <g font-size="11" font-weight="600" fill="#64748b">
+    <text x="400" y="154">yes</text>
+    <text x="400" y="234">yes</text>
+    <text x="400" y="314">yes</text>
+    <text x="400" y="394">yes</text>
+  </g>
+
+  <!-- Questions -->
+  <g font-size="13" fill="#1e293b">
+    <rect x="60" y="134" width="320" height="54" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="76" y="157" font-weight="700">1. Called with new?</text>
+    <text x="76" y="176" fill="#64748b">new User("Ashu")</text>
+
+    <rect x="60" y="214" width="320" height="54" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="76" y="237" font-weight="700">2. Explicit call / apply / bind?</text>
+    <text x="76" y="256" fill="#64748b">fn.call(obj), fn.apply(obj), fn.bind(obj)</text>
+
+    <rect x="60" y="294" width="320" height="54" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="76" y="317" font-weight="700">3. Called as a method?</text>
+    <text x="76" y="336" fill="#64748b">obj.fn()  or  obj["fn"]()</text>
+
+    <rect x="60" y="374" width="320" height="54" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+    <text x="76" y="397" font-weight="700">4. Is it an arrow function?</text>
+    <text x="76" y="416" fill="#64748b">ignores rules 1–3 entirely, so check it first</text>
+  </g>
+
+  <!-- Results -->
+  <g font-size="13" fill="#1e293b">
+    <rect x="450" y="134" width="326" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="466" y="157" font-weight="700" fill="#1e3a8a">this = the newly created object</text>
+    <text x="466" y="176" fill="#334155">highest priority, even beats bind</text>
+
+    <rect x="450" y="214" width="326" height="54" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="466" y="237" font-weight="700" fill="#4c1d95">this = obj you passed</text>
+    <text x="466" y="256" fill="#334155">bind fixes it permanently</text>
+
+    <rect x="450" y="294" width="326" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="466" y="317" font-weight="700" fill="#78350f">this = the object left of the dot</text>
+    <text x="466" y="336" fill="#334155">lost if the method is detached</text>
+
+    <rect x="450" y="374" width="326" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="466" y="397" font-weight="700" fill="#14532d">this = enclosing scope's this</text>
+    <text x="466" y="416" fill="#334155">lexical, cannot be rebound</text>
+  </g>
+
+  <!-- Default -->
+  <rect x="60" y="454" width="716" height="62" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="76" y="479" font-size="13" font-weight="700" fill="#7f1d1d">5. Default binding (plain call: fn())</text>
+  <text x="76" y="500" font-size="13" fill="#334155">this = undefined in strict mode (classes, ES modules)  ·  this = globalThis in sloppy mode</text>
+</svg>

@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --color-accent: var(--accent);
+}
+
+:root {
+    --accent: #a16207;
+    color-scheme: light;
+}
+.dark {
+    --accent: #f7df1e;
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.prose a {
+    color: var(--accent);
+}
+
+[cmdk-item][data-selected="true"] {
+    background: var(--color-zinc-100);
+}
+.dark [cmdk-item][data-selected="true"] {
+    background: var(--color-zinc-800);
+}
+
+/* Syntax colours (highlight.js classes), tuned for both themes. */
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal,
+.hljs-meta {
+    color: #9333ea;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-template-tag {
+    color: #15803d;
+}
+.hljs-number,
+.hljs-symbol {
+    color: #c2410c;
+}
+.hljs-comment,
+.hljs-quote {
+    color: #71717a;
+    font-style: italic;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+    color: #2563eb;
+}
+.hljs-title.class_,
+.hljs-type,
+.hljs-class .hljs-title {
+    color: #b45309;
+}
+.hljs-attr,
+.hljs-property,
+.hljs-variable,
+.hljs-params {
+    color: #0e7490;
+}
+.hljs-subst,
+.hljs-template-variable {
+    color: #be123c;
+}
+.dark .hljs-keyword,
+.dark .hljs-built_in,
+.dark .hljs-literal,
+.dark .hljs-meta {
+    color: #c084fc;
+}
+.dark .hljs-string,
+.dark .hljs-regexp,
+.dark .hljs-template-tag {
+    color: #86efac;
+}
+.dark .hljs-number,
+.dark .hljs-symbol {
+    color: #fdba74;
+}
+.dark .hljs-comment,
+.dark .hljs-quote {
+    color: #a1a1aa;
+}
+.dark .hljs-title,
+.dark .hljs-title.function_,
+.dark .hljs-section {
+    color: #93c5fd;
+}
+.dark .hljs-title.class_,
+.dark .hljs-type,
+.dark .hljs-class .hljs-title {
+    color: #fde047;
+}
+.dark .hljs-attr,
+.dark .hljs-property,
+.dark .hljs-variable,
+.dark .hljs-params {
+    color: #67e8f9;
+}
+.dark .hljs-subst,
+.dark .hljs-template-variable {
+    color: #fda4af;
+}
